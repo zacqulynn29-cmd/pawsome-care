@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Some & Green Thumb | Premium Home Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Cozy & Warm Palette */
+        :root {
+            --primary: #2E4031;    /* Deep Forest Green */
+            --accent: #8A9A5B;     /* Sage Green */
+            --warm-bg: #FAF9F6;    /* Soft Vanilla/Cream */
+            --text: #3E3E3E;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--warm-bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* --- Cozy Header --- */
+        header {
+            background-color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .logo-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-stack img {
+            max-width: 180px;
+            height: auto;
+            border-radius: 50%;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin: 10px 0;
+            letter-spacing: -1px;
+        }
+
+        /* --- Service Cards --- */
+        .services-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px 20px 100px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: var(--white);
+            width: 100%;
+            max-width: 420px;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid rgba(138, 154, 91, 0.1);
+        }
+
+        .card:hover { transform: translateY(-12px); box-shadow: 0 30px 60px rgba(46, 64, 49, 0.1); }
+
+        .card-img { width: 100px; height: 100px; object-fit: contain; margin-bottom: 20px; }
+
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary); margin: 10px 0; }
+
+        /* --- Booking Modal --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(46, 64, 49, 0.85);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--white);
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 40px;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            font-family: inherit;
+        }
+
+        .math-box {
+            background: var(--warm-bg);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 20px;
+            border: 2px dashed var(--accent);
+        }
+
+        .total-price { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover { background-color: var(--accent); transform: scale(1.02); }
+
+        footer { text-align: center; padding: 60px 20px; color: #999; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-stack">
+        <img src="image_1.jpg" alt="Paw-some Logo">
+        <img src="image_0.jpg" alt="Green Thumb Logo">
+    </div>
+    <h1 class="brand-name">Paw Some & Green Thumb</h1>
+    <p style="font-style: italic; font-family: 'Playfair Display';">Nurturing your home, inside and out.</p>
+</header>
+
+<div class="services-grid">
+    <div class="card">
+        <img src="image_1.jpg" class="card-img" alt="Pets">
+        <h3>Pet Care</h3>
+        <p>Premium dog walking and cozy pet sitting for your best friends.</p>
+        <button class="btn" onclick="openBooking('dog_walking')">Check Rates</button>
+    </div>
+    <div class="card">
+        <img src="image_0.jpg" class="card-img" alt="Yard">
+        <h3>Yard Care</h3>
+        <p>Expert gardening and lawn maintenance for a peaceful yard.</p>
+        <button class="btn" onclick="openBooking('gardening')">Check Rates</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal-content">
+        <h2 style="font-family: 'Playfair Display'; color: var(--primary);">Request Service</h2>
+        
+        <form action="https://formspree.io/f/maqlajra" method="POST">
+            
+            <label>Select Service</label>
+            <select name="ServiceType" id="serviceType" onchange="runMath()">
+                <option value="dog_walking">Dog Walking ($20/hr)</option>
+                <option value="gardening">Gardening ($30/hr)</option>
+                <option value="pet_sitting">Pet Sitting ($60/day)</option>
+            </select>
+
+            <label id="unitLabel">How many Hours?</label>
+            <input type="number" name="Quantity" id="unitInput" value="1" min="1" oninput="runMath()">
+
+            <div class="math-box">
+                Estimated Investment: <br>
+                <span class="total-price" id="displayTotal">$20.00</span>
+                <input type="hidden" name="TotalEstimate" id="hiddenTotal" value="$20.00">
+            </div>
+
+            <input type="text" name="ClientName" placeholder="Full Name" required>
+            <input type="tel" name="Phone" placeholder="Phone Number (318-xxx-xxxx)" required>
+            <textarea name="Details" placeholder="Address & Special Instructions" rows="3" required></textarea>
+            
+            <button type="submit" class="btn">Confirm Request</button>
+            <button type="button" onclick="closeBooking()" style="background:none; border:none; color:#ccc; margin-top:15px; cursor:pointer;">Cancel</button>
+        </form>
+        </div>
+</div>
+
+<footer>
+    <p>318-458-9998 | ZACQULYNN29@GMAIL.COM</p>
+    <p>&copy; 2026 PAW SOME & GREEN THUMB HELPERS</p>
+</footer>
+
+<script>
+    const pricing = { dog_walking: 20, gardening: 30, pet_sitting: 60 };
+
+    function openBooking(val) {
+        document.getElementById('modal').style.display = 'block';
+        document.getElementById('serviceType').value = val;
+        runMath();
+    }
+
+    function closeBooking() { document.getElementById('modal').style.display = 'none'; }
+
+    function runMath() {
+        const type = document.getElementById('serviceType').value;
+        const qty = document.getElementById('unitInput').value;
+        const label = document.getElementById('unitLabel');
+        
+        label.innerText = (type === 'pet_sitting') ? "How many Days?" : "How many Hours?";
+        
+        const totalValue = (pricing[type] * qty).toFixed(2);
+        document.getElementById('displayTotal').innerText = "$" + totalValue;
+        document.getElementById('hiddenTotal').value = "$" + totalValue;
+    }
+</script>
+
+</body>
+</html>
